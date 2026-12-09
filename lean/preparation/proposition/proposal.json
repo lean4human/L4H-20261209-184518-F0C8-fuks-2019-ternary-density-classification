@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every periodic ternary configuration $x$ of positive length $L$ that initially has at least one site in state $0$",
+      "id": "positive-period-and-initial-zero",
+      "lean_fragment": "∀ (L : ℕ) [NeZero L] (x : ZMod L → Fin 3), (∃ i, x i = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its global map updates all sites simultaneously by applying $f_N$ to $(x_{i-1},x_i,x_{i+1})$ at site $i$, with indices taken modulo $L$.",
+      "id": "synchronous-nearest-neighbour-update",
+      "lean_fragment": "fun i => f (x (i - 1)) (x i) (x (i + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho(x)=\\frac{1}{2L}\\sum_{i=0}^{L-1}x_i.",
+      "id": "initial-normalized-density",
+      "lean_fragment": "(∑ i, ((x i : ℕ) : ℚ)) / (2 * L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The local rule with Wolfram number $N$ is\n$$\nf_N(a,b,c)=\\left\\lfloor\\frac{N}{3^{9a+3b+c}}\\right\\rfloor\\bmod 3.\n$$\nIts global map updates all sites simultaneously by applying $f_N$ to $(x_{i-1},x_i,x_{i+1})$ at site $i$, with indices taken modulo $L$. Let $F$ and $G$ be the global maps with Wolfram numbers $6478767664173$ and $7580606234490$, respectively.",
+      "id": "wolfram-digit-and-fixed-rules",
+      "lean_fragment": "def FuksProcykDCP.wolfram (N : ℕ) (a b c : Fin 3) : Fin 3 :=\n  ⟨N / 3 ^ (9 * a.val + 3 * b.val + c.val) % 3, Nat.mod_lt _ (by norm_num)⟩\n\n/-- The first rule in Conjecture 1. -/\ndef FuksProcykDCP.ruleF : Fin 3 → Fin 3 → Fin 3 → Fin 3 := FuksProcykDCP.wolfram 6478767664173\n\n/-- The second rule in Conjecture 1. -/\ndef FuksProcykDCP.ruleG : Fin 3 → Fin 3 → Fin 3 → Fin 3 := FuksProcykDCP.wolfram 7580606234490",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "after $L$ applications of $F$ followed by $L$ applications of $G$?",
+      "id": "fixed-sequence-and-step-count",
+      "lean_fragment": "(FuksProcykDCP.step FuksProcykDCP.ruleG)^[L] ((FuksProcykDCP.step FuksProcykDCP.ruleF)^[L] x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho(x)\\in[0,2/3) &\\ \\Longrightarrow\\ G^L(F^L(x))=0^L,\\\\",
+      "id": "lower-density-implies-zero",
+      "lean_fragment": "(FuksProcykDCP.rho x ∈ Set.Ico (0 : ℚ) (2 / 3) → (FuksProcykDCP.step FuksProcykDCP.ruleG)^[L] ((FuksProcykDCP.step FuksProcykDCP.ruleF)^[L] x) = fun _ => 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho(x)\\in(2/3,3/4) &\\ \\Longrightarrow\\ G^L(F^L(x))=1^L,\\\\",
+      "id": "middle-density-implies-one",
+      "lean_fragment": "(FuksProcykDCP.rho x ∈ Set.Ioo (2 / 3 : ℚ) (3 / 4) → (FuksProcykDCP.step FuksProcykDCP.ruleG)^[L] ((FuksProcykDCP.step FuksProcykDCP.ruleF)^[L] x) = fun _ => 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho(x)\\in(3/4,1) &\\ \\Longrightarrow\\ G^L(F^L(x))=2^L.",
+      "id": "upper-density-implies-two",
+      "lean_fragment": "(FuksProcykDCP.rho x ∈ Set.Ioo (3 / 4 : ℚ) 1 → (FuksProcykDCP.step FuksProcykDCP.ruleG)^[L] ((FuksProcykDCP.step FuksProcykDCP.ruleF)^[L] x) = fun _ => 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a6e5b607e2832a8314e7f5aa880cd8b813c0f5a6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the three interval implications for every positive length and every input containing a zero, with the exact rules and iteration counts named in the conjecture.",
+      "credit": "Henryk Fukś and Roman Procyk posed Conjecture 1 in their 2019 paper and retained it as a conjecture in arXiv:2002.08924v1. The referenced Lean refutation is credited to TrureTuring.",
+      "motivation": "The conjecture asks whether a fixed pair of ternary nearest-neighbour rules can classify initial density into three unequal intervals on a periodic cycle.",
+      "statement": "Does every periodic ternary configuration $x$ of positive length $L$ that initially has at least one site in state $0$ satisfy all three implications below after $L$ applications of $F$ followed by $L$ applications of $G$?\n\n$$\n\\begin{aligned}\n\\rho(x)\\in[0,2/3) &\\ \\Longrightarrow\\ G^L(F^L(x))=0^L,\\\\\n\\rho(x)\\in(2/3,3/4) &\\ \\Longrightarrow\\ G^L(F^L(x))=1^L,\\\\\n\\rho(x)\\in(3/4,1) &\\ \\Longrightarrow\\ G^L(F^L(x))=2^L.\n\\end{aligned}\n$$",
+      "title": "Fukś–Procyk Conjecture 1 on Non-Symmetric Interval-Wise Density Classification for Ternary Cellular Automata"
+    },
+    "zh": {
+      "contribution": "Lean 目标量化所有正长度及初始含零的周期构型，固定原文给出的两个规则编号和各自的迭代步数，并逐项陈述三个区间蕴含。",
+      "credit": "Henryk Fukś 与 Roman Procyk 在 2019 年论文中提出猜想 1，arXiv:2002.08924v1 第 7 节末仍称其为猜想。引用的 Lean 否证归于 TrureTuring。",
+      "motivation": "这道猜想以一对固定的三态最近邻规则，检验能否按照周期构型的初始密度，把含零的构型分入三个宽度不等的区间。",
+      "statement": "对任意长度为正整数 $L$ 且初始时至少有一个位置处于状态 $0$ 的周期三态构型 $x$，先迭代 $F$ 共 $L$ 次，再迭代 $G$ 共 $L$ 次，以下三个蕴含是否都成立？\n\n$$\n\\begin{aligned}\n\\rho(x)\\in[0,2/3) &\\ \\Longrightarrow\\ G^L(F^L(x))=0^L,\\\\\n\\rho(x)\\in(2/3,3/4) &\\ \\Longrightarrow\\ G^L(F^L(x))=1^L,\\\\\n\\rho(x)\\in(3/4,1) &\\ \\Longrightarrow\\ G^L(F^L(x))=2^L.\n\\end{aligned}\n$$",
+      "title": "三态元胞自动机的非对称区间密度分类（Fukś–Procyk 猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184518-F0C8-fuks-2019-ternary-density-classification",
+  "review_scope": {
+    "boundary_cases": "Length one is allowed. Density zero belongs to the first interval. The threshold densities 2/3 and 3/4 carry no classification obligation. The third interval excludes one as in the source.",
+    "correspondence": {
+      "conclusion": "For density in [0,2/3), (2/3,3/4), or (3/4,1), the target requires the constant state 0, 1, or 2, respectively, after L applications of F followed by L of G.",
+      "correspondence": "The English and Chinese accepted text and frozen Lean identify the same positive conjecture. Every proposed excerpt is present in the frozen README and every Lean fragment occurs in the frozen Target.lean.",
+      "definitions": "The target represents a cycle by ZMod L, cell states by Fin 3, exact normalized density by a rational, and synchronous local rules by digit extraction and periodic neighbor access.",
+      "hypotheses": "The target quantifies over positive lengths and all periodic ternary configurations. Its antecedent requires a zero in the input before any rule applications.",
+      "reviewer": "site-review-NM4A7bIz27C5VhsMAKmoFrI3tZeF0waMqmZ0UBxIo7w",
+      "scope": "The rule numbers and L-step counts are taken from Conjecture 1. Fig. 2 gives a differing table entry for G, and the first G sentence on p. 14 repeats F’s number. The separate open-ended existence question remains outside the fixed pair assertion.",
+      "source_statement": "The positive target is §7 Conjecture 1 on PDF p. 12 of arXiv:2002.08924v1, with the periodic convention of §1 and the digit index of Eq. (5)."
+    },
+    "dependencies": "The frozen target uses only Mathlib imports for ZMod, finite functions, rational numbers, intervals, finite sums and the digit bound. The separate cited refutation is attributed to its fixed TrureTuring declaration.",
+    "domains": "Every nonzero natural length determines a finite cycle of residues. Each configuration assigns a Fin 3 value to every residue, with comparisons in the rationals for exact endpoint tests.",
+    "nonvacuity": "Inputs containing a zero occur at every positive length. The intervals contain eligible examples with densities 0, 7/10 and 4/5 respectively.",
+    "preparer": "site-publication-a6e5b607e2832a8314e7f5aa880cd8b813c0f5a6",
+    "reviewer": "site-review-NM4A7bIz27C5VhsMAKmoFrI3tZeF0waMqmZ0UBxIo7w",
+    "source_sha256": "a755726af6178b2302734a2039e1d111152e895dfa4e6d389e7f12c1a066db7f",
+    "target_digest": "a9e5274f54df8295280f833d13e5ebf308f009a23ba908bafd9f534ed74e7c95"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Henryk Fukś",
+      "Roman Procyk"
+    ],
+    "locator": "arXiv:2002.08924v1, §7, Conjecture 1, PDF p. 12.",
+    "path": "README.md",
+    "prior_credit": "Henryk Fukś and Roman Procyk posed Conjecture 1. They reported numerical experiments and a proof sketch in §7 and expressly retained the conjecture on PDF p. 14.",
+    "revision": "a6e5b607e2832a8314e7f5aa880cd8b813c0f5a6",
+    "sha256": "a755726af6178b2302734a2039e1d111152e895dfa4e6d389e7f12c1a066db7f"
+  },
+  "source_digest": "a755726af6178b2302734a2039e1d111152e895dfa4e6d389e7f12c1a066db7f",
+  "sources": {
+    "README.md": {
+      "sha256": "a755726af6178b2302734a2039e1d111152e895dfa4e6d389e7f12c1a066db7f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.ZMod.Defs\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Rat.Defs\nimport Mathlib.Order.Interval.Set.Defs\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Tactic.NormNum\n\n/-- The ternary local rule encoded by a Wolfram number. -/\ndef FuksProcykDCP.wolfram (N : ℕ) (a b c : Fin 3) : Fin 3 :=\n  ⟨N / 3 ^ (9 * a.val + 3 * b.val + c.val) % 3, Nat.mod_lt _ (by norm_num)⟩\n\n/-- The first rule in Conjecture 1. -/\ndef FuksProcykDCP.ruleF : Fin 3 → Fin 3 → Fin 3 → Fin 3 := FuksProcykDCP.wolfram 6478767664173\n\n/-- The second rule in Conjecture 1. -/\ndef FuksProcykDCP.ruleG : Fin 3 → Fin 3 → Fin 3 → Fin 3 := FuksProcykDCP.wolfram 7580606234490\n\n/-- One synchronous update on a periodic configuration. -/\ndef FuksProcykDCP.step {L : ℕ} (f : Fin 3 → Fin 3 → Fin 3 → Fin 3) (x : ZMod L → Fin 3) : ZMod L → Fin 3 :=\n  fun i => f (x (i - 1)) (x i) (x (i + 1))\n\n/-- The sum of the cell values normalized by twice the length. -/\ndef FuksProcykDCP.rho {L : ℕ} [NeZero L] (x : ZMod L → Fin 3) : ℚ :=\n  (∑ i, ((x i : ℕ) : ℚ)) / (2 * L)\n\n/-- Fukś–Procyk Conjecture 1, arXiv:2002.08924v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (L : ℕ) [NeZero L] (x : ZMod L → Fin 3), (∃ i, x i = 0) →\n    (FuksProcykDCP.rho x ∈ Set.Ico (0 : ℚ) (2 / 3) → (FuksProcykDCP.step FuksProcykDCP.ruleG)^[L] ((FuksProcykDCP.step FuksProcykDCP.ruleF)^[L] x) = fun _ => 0) ∧\n    (FuksProcykDCP.rho x ∈ Set.Ioo (2 / 3 : ℚ) (3 / 4) → (FuksProcykDCP.step FuksProcykDCP.ruleG)^[L] ((FuksProcykDCP.step FuksProcykDCP.ruleF)^[L] x) = fun _ => 1) ∧\n    (FuksProcykDCP.rho x ∈ Set.Ioo (3 / 4 : ℚ) 1 → (FuksProcykDCP.step FuksProcykDCP.ruleG)^[L] ((FuksProcykDCP.step FuksProcykDCP.ruleF)^[L] x) = fun _ => 2)\n",
+    "state": "preparing",
+    "target_digest": "a9e5274f54df8295280f833d13e5ebf308f009a23ba908bafd9f534ed74e7c95"
+  },
+  "target_id": "proposition"
+}
