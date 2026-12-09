@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184518-F0C8-fuks-2019-ternary-density-classification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every periodic ternary configuration $x$ of positive length $L$ that initially has at least one site in state $0$ satisfy all three implications below after $L$ applications of $F$ followed by $L$ applications of $G$?\n\n$$\n\\begin{aligned}\n\\rho(x)\\in[0,2/3) &\\ \\Longrightarrow\\ G^L(F^L(x))=0^L,\\\\\n\\rho(x)\\in(2/3,3/4) &\\ \\Longrightarrow\\ G^L(F^L(x))=1^L,\\\\\n\\rho(x)\\in(3/4,1) &\\ \\Longrightarrow\\ G^L(F^L(x))=2^L.\n\\end{aligned}\n$$",
+          "title": "Fukś–Procyk Conjecture 1 on Non-Symmetric Interval-Wise Density Classification for Ternary Cellular Automata",
+          "value": "The conjecture tests whether two fixed nearest-neighbour rules can distinguish three unequal density intervals on periodic ternary configurations containing a zero."
+        },
+        "zh": {
+          "statement": "对任意长度为正整数 $L$ 且初始时至少有一个位置处于状态 $0$ 的周期三态构型 $x$，先迭代 $F$ 共 $L$ 次，再迭代 $G$ 共 $L$ 次，以下三个蕴含是否都成立？\n\n$$\n\\begin{aligned}\n\\rho(x)\\in[0,2/3) &\\ \\Longrightarrow\\ G^L(F^L(x))=0^L,\\\\\n\\rho(x)\\in(2/3,3/4) &\\ \\Longrightarrow\\ G^L(F^L(x))=1^L,\\\\\n\\rho(x)\\in(3/4,1) &\\ \\Longrightarrow\\ G^L(F^L(x))=2^L.\n\\end{aligned}\n$$",
+          "title": "三态元胞自动机的非对称区间密度分类（Fukś–Procyk 猜想 1）",
+          "value": "该猜想检验一对固定的最近邻规则能否按初始密度对含零的三态周期构型作非对称的三区间分类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Henryk Fukś",
+          "Roman Procyk"
+        ],
+        "locator": "arXiv:2002.08924v1, §7, Conjecture 1, PDF p. 12.",
+        "path": "README.md",
+        "prior_credit": "Henryk Fukś and Roman Procyk posed Conjecture 1. They reported numerical experiments and a proof sketch in §7 and expressly retained the conjecture on PDF p. 14.",
+        "revision": "a6e5b607e2832a8314e7f5aa880cd8b813c0f5a6",
+        "sha256": "a755726af6178b2302734a2039e1d111152e895dfa4e6d389e7f12c1a066db7f"
+      },
+      "state": "preparing",
+      "target_digest": "a9e5274f54df8295280f833d13e5ebf308f009a23ba908bafd9f534ed74e7c95"
+    }
+  }
 }
