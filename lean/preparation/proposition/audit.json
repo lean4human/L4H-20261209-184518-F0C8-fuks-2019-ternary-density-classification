@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive length one is included, so periodic neighbors may coincide. Length zero is excluded and density is always defined.",
+      "clause": "positive-period-and-initial-zero",
+      "conclusion": "The initial-zero implication has the conjunction of the three interval implications as its consequent.",
+      "definitions": "ZMod L indexes the periodic positions and Fin 3 represents the three cell states. NeZero on a natural length expresses positivity.",
+      "dependencies": "The cyclic index type uses ZMod. The three states are Fin 3 and the hypothesis is the existential equality x i = 0.",
+      "hypotheses": "At least one cell of the input x must have state zero. No condition requires that a zero survive a later update.",
+      "nonvacuity": "For each positive length, the constant zero configuration has a zero. At length one it also meets the first interval condition.",
+      "quantifiers": "Every positive integer length L and every configuration of that length are quantified. Existence of a zero is inside the universal quantifiers.",
+      "scope_and_credit": "The quantifier and initial condition come from Fukś and Procyk’s Conjecture 1, with periodic boundaries from their §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices wrap at both ends. At L = 1 all three offsets agree, while at L = 2 the two neighbors agree.",
+      "clause": "synchronous-nearest-neighbour-update",
+      "conclusion": "Each site is updated simultaneously in the global map, as its output depends only on the input configuration.",
+      "definitions": "The ordered triple is x at i−1, i and i+1 in that order. The lambda constructs a new configuration by using the old x at every site.",
+      "dependencies": "Subtraction and addition in ZMod implement periodic indexing, and the local rule maps each triple to Fin 3.",
+      "hypotheses": "The configuration supplies one ternary state at every residue and the local rule takes three ternary states.",
+      "nonvacuity": "The definition applies, for example, to a length-one cycle with the zero cell used as each input in the ordered triple.",
+      "quantifiers": "For every site i in a given cycle, the same local rule is applied to the three indicated input sites.",
+      "scope_and_credit": "The global update is the map defined in Fukś and Procyk’s Eq. (1), used for both named local rules.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Density is in the closed unit interval. With an initial zero, the upper bound improves to (L−1)/L, strictly below one.",
+      "clause": "initial-normalized-density",
+      "conclusion": "The normalized initial value is exactly the rational used in all three interval membership tests.",
+      "definitions": "Each cell value is read as a natural and cast to a rational. The sum has denominator twice the length, the ternary specialization of the source.",
+      "dependencies": "Finite sums over ZMod L use the nonzero-length instance. Rational arithmetic preserves the exact fractions at the stated thresholds.",
+      "hypotheses": "Positive length makes the denominator nonzero. Cell values are between zero and two, inclusive, before any update.",
+      "nonvacuity": "The all-zero cycle realizes density zero. A length-five cycle with values 0, 2, 2, 2, 1 realizes density 7/10.",
+      "quantifiers": "The density is calculated for the given input x at every nonzero L, summing once over each index in the cycle.",
+      "scope_and_credit": "The density agrees with the normalization in §6 and Conjecture 1. No conservation property is a premise of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent ranges from zero through 26. The remainder is always below three, including at both exponent endpoints.",
+      "clause": "wolfram-digit-and-fixed-rules",
+      "conclusion": "The rules used by the target are exactly the decoded rules for 6478767664173 and 7580606234490 in the stated order.",
+      "definitions": "The exponent 9a+3b+c gives the coefficient index in Eq. (5). Natural division followed by remainder modulo three extracts that digit.",
+      "dependencies": "Natural powers, division and remainder supply digit extraction. Nat.mod_lt gives the bound required for Fin 3.",
+      "hypotheses": "Each entry of the triple is in Fin 3 and the rule numbers are the natural numbers assigned to F and G in the conjecture.",
+      "nonvacuity": "For the all-zero triple the digit is the remainder of the printed rule number modulo three, giving a defined local output for both rules.",
+      "quantifiers": "The Wolfram decoder applies to every ordered triple of ternary states. The theorem fixes two rule numbers throughout.",
+      "scope_and_credit": "The numbered statement on PDF p. 12 fixes G at 7580606234490. Fig. 2 gives 1 at (2,0,1), where that number gives 0. The first G sentence on p. 14 repeats F’s number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At L = 1 one F update is followed by one G update, with any density membership evaluated on the input before either.",
+      "clause": "fixed-sequence-and-step-count",
+      "conclusion": "All three outputs use the same configuration obtained from exactly L steps of F followed by exactly L steps of G.",
+      "definitions": "The inner iterate acts on x by the global map of F. The outer iterate acts on that resulting configuration by the global map of G.",
+      "dependencies": "Each step uses the synchronous update and the exact decoded rule number. Lean function iteration supplies both powers.",
+      "hypotheses": "L is positive and each global rule is a self-map of the same configuration space, so both iterates are defined.",
+      "nonvacuity": "For example, the ordering is defined on the length-one zero configuration and on inputs in each of the three density intervals.",
+      "quantifiers": "The chosen length L determines both iteration counts for every eligible x. There are no existential iteration counts in this target.",
+      "scope_and_credit": "Conjecture 1 prescribes the two equal counts. The broader §6 classification question permits separate counts depending on L.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Set.Ico includes density zero and excludes density exactly 2/3.",
+      "clause": "lower-density-implies-zero",
+      "conclusion": "The membership implies that the iterated global maps give the constant configuration 0 at every residue. This has the source implication direction.",
+      "definitions": "Rational interval membership expresses the source interval [0,2/3). The constant function with value 0 denotes the homogeneous length-L output.",
+      "dependencies": "The exact rational density, the cyclic configuration type and the two fixed global iterates are the same as in the preceding clauses.",
+      "hypotheses": "The input contains at least one zero and its initial density belongs to [0,2/3). No other dynamic condition is assumed.",
+      "nonvacuity": "At length one, the constant zero configuration has density zero and satisfies the initial-zero and interval hypotheses.",
+      "quantifiers": "For every positive L and every eligible initial periodic ternary configuration, this condition uses the density of that configuration.",
+      "scope_and_credit": "This is the output-0 clause of Fukś and Procyk’s Conjecture 1, with the interval endpoints of the numbered statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict comparisons exclude both 2/3 and 3/4, even when these densities occur in an input containing a zero.",
+      "clause": "middle-density-implies-one",
+      "conclusion": "The membership implies that the iterated global maps give the constant configuration 1 at every residue. This has the source implication direction.",
+      "definitions": "Rational interval membership expresses the source interval (2/3,3/4). The constant function with value 1 denotes the homogeneous length-L output.",
+      "dependencies": "The exact rational density, the cyclic configuration type and the two fixed global iterates are the same as in the preceding clauses.",
+      "hypotheses": "The input contains at least one zero and its initial density belongs to (2/3,3/4). No other dynamic condition is assumed.",
+      "nonvacuity": "The length-five configuration (0,2,2,2,1) has density 7/10, strictly inside the interval, and a zero in its first cell.",
+      "quantifiers": "For every positive L and every eligible initial periodic ternary configuration, this condition uses the density of that configuration.",
+      "scope_and_credit": "This is the output-1 clause of Fukś and Procyk’s Conjecture 1, with the interval endpoints of the numbered statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison at 3/4 is strict and the stated interval excludes one. The initial-zero hypothesis makes density one unattainable.",
+      "clause": "upper-density-implies-two",
+      "conclusion": "The membership implies that the iterated global maps give the constant configuration 2 at every residue. This has the source implication direction.",
+      "definitions": "Rational interval membership expresses the source interval (3/4,1). The constant function with value 2 denotes the homogeneous length-L output.",
+      "dependencies": "The exact rational density, the cyclic configuration type and the two fixed global iterates are the same as in the preceding clauses.",
+      "hypotheses": "The input contains at least one zero and its initial density belongs to (3/4,1). No other dynamic condition is assumed.",
+      "nonvacuity": "The length-five configuration (0,2,2,2,2) has density 4/5, strictly inside the interval, and a zero in its first cell.",
+      "quantifiers": "For every positive L and every eligible initial periodic ternary configuration, this condition uses the density of that configuration.",
+      "scope_and_credit": "This is the output-2 clause of Fukś and Procyk’s Conjecture 1, with the interval endpoints of the numbered statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b0996d1474060a0ff26444a0f8fbf93e1cf228c64bd249850cd2a3802f4c483",
+  "repository": "lean4human/L4H-20261209-184518-F0C8-fuks-2019-ternary-density-classification",
+  "reviewer_operation": "site-review-NM4A7bIz27C5VhsMAKmoFrI3tZeF0waMqmZ0UBxIo7w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the whole numbered conjecture: a positive cycle length, a ternary configuration, the initial occurrence of zero, the synchronous periodic update, the density normalization, the two Wolfram numbers with their base-three digit convention, the two L-step iterates in order, and the three directed interval implications with their exact endpoint conventions and constant outputs. Section 1, Eq. (5), and the §6 density definition supply definitions used on p. 12. The §7 closing paragraph on p. 14 identifies the original claim as a conjecture.",
+  "source_digest": "a755726af6178b2302734a2039e1d111152e895dfa4e6d389e7f12c1a066db7f",
+  "target_id": "proposition"
+}

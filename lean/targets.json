@@ -24,6 +24,30 @@
           "value": "该猜想检验一对固定的最近邻规则能否按初始密度对含零的三态周期构型作非对称的三区间分类。"
         }
       },
+      "review": {
+        "boundary_cases": "Length one is allowed. Density zero belongs to the first interval. The threshold densities 2/3 and 3/4 carry no classification obligation. The third interval excludes one as in the source.",
+        "correspondence": {
+          "conclusion": "For density in [0,2/3), (2/3,3/4), or (3/4,1), the target requires the constant state 0, 1, or 2, respectively, after L applications of F followed by L of G.",
+          "correspondence": "The English and Chinese accepted text and frozen Lean identify the same positive conjecture. Every proposed excerpt is present in the frozen README and every Lean fragment occurs in the frozen Target.lean.",
+          "definitions": "The target represents a cycle by ZMod L, cell states by Fin 3, exact normalized density by a rational, and synchronous local rules by digit extraction and periodic neighbor access.",
+          "hypotheses": "The target quantifies over positive lengths and all periodic ternary configurations. Its antecedent requires a zero in the input before any rule applications.",
+          "reviewer": "site-review-NM4A7bIz27C5VhsMAKmoFrI3tZeF0waMqmZ0UBxIo7w",
+          "scope": "The rule numbers and L-step counts are taken from Conjecture 1. Fig. 2 gives a differing table entry for G, and the first G sentence on p. 14 repeats F’s number. The separate open-ended existence question remains outside the fixed pair assertion.",
+          "source_statement": "The positive target is §7 Conjecture 1 on PDF p. 12 of arXiv:2002.08924v1, with the periodic convention of §1 and the digit index of Eq. (5)."
+        },
+        "dependencies": "The frozen target uses only Mathlib imports for ZMod, finite functions, rational numbers, intervals, finite sums and the digit bound. The separate cited refutation is attributed to its fixed TrureTuring declaration.",
+        "domains": "Every nonzero natural length determines a finite cycle of residues. Each configuration assigns a Fin 3 value to every residue, with comparisons in the rationals for exact endpoint tests.",
+        "evidence": {
+          "audit_sha256": "d42ceecde24a3b01a6bd8b4d257e93ba18a63c72424f85e641ca5fbb44314f51",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9b0996d1474060a0ff26444a0f8fbf93e1cf228c64bd249850cd2a3802f4c483"
+        },
+        "nonvacuity": "Inputs containing a zero occur at every positive length. The intervals contain eligible examples with densities 0, 7/10 and 4/5 respectively.",
+        "preparer": "site-publication-a6e5b607e2832a8314e7f5aa880cd8b813c0f5a6",
+        "reviewer": "site-review-NM4A7bIz27C5VhsMAKmoFrI3tZeF0waMqmZ0UBxIo7w",
+        "source_sha256": "a755726af6178b2302734a2039e1d111152e895dfa4e6d389e7f12c1a066db7f",
+        "target_digest": "a9e5274f54df8295280f833d13e5ebf308f009a23ba908bafd9f534ed74e7c95"
+      },
       "source": {
         "authors": [
           "Henryk Fukś",
@@ -35,7 +59,7 @@
         "revision": "a6e5b607e2832a8314e7f5aa880cd8b813c0f5a6",
         "sha256": "a755726af6178b2302734a2039e1d111152e895dfa4e6d389e7f12c1a066db7f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a9e5274f54df8295280f833d13e5ebf308f009a23ba908bafd9f534ed74e7c95"
     }
   }
